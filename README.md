@@ -38,9 +38,8 @@ If you are already familiar with this kind of installation process, you may
 want to fine-tune the build and installation. You can do this by specifying various
 command line arguments to the `configure` script. See `configure --help` for details.
 
-If you obtained the **grig** sources from the CVS/Git repository, you have to run the
-`autogen.sh` script instead of the `configure` script. Any command line argument
-you would like to pass to `configure` can be passed to `autogen.sh` as well.
+If you obtained the **grig** sources from the Git repository, you have to run the
+`autoreconf -i` command before running the `configure` script.
 
 Once you have installed **grig**, you can get a brief overview of its usage by
 reading the manual page. A summary of the command line options is also

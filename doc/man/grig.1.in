@@ -2,7 +2,7 @@
 .TH "GRIG" "1" "Version @VERSION@" "Alexandru Csete" "User Commands"
 
 .SH "NAME"
-grig \- graphical user interface for the Ham Radio Control Libraries (hamlib)
+grig \- graphical user interface for the Ham Radio Control Libraries (Hamlib)
 
 .SH "SYNOPSIS"
 .B grig
@@ -31,7 +31,7 @@ set CI\-V address (decimal, ICOM only)
 set additional configuration parameters
 .TP 
 \fB\-d\fR, \fB\-\-debug\fR=\fILEVEL\fR
-set hamlib debug level (0..5)
+set Hamlib debug level (0..5)
 .TP
 \fB\-D\fR, \fB\-\-delay\fR=\fIVALUE\fR
 set delay between commands in msec (see below)
@@ -72,7 +72,7 @@ the transfer rate for the serial port, the default serial speed will
 be used by the backend and even if you specify a value, it can be
 overridden by the backend. If you omit the radio device (port)
 grig will use \fI/dev/ttyS0\fR or \fIlocalhost\fR if the selected
-radio is RPC\-rig.
+radio is \fINET rigctl\fR.
 
 .SH "DEBUG LEVELS"
 .br
@@ -88,7 +88,7 @@ radio is RPC\-rig.
 .br
 5    Trace.
 .PP
-Grig has its own debug message handler, which will manage messages from hamlib too.
+Grig has its own debug message handler, which will manage messages from Hamlib too.
 The messages are printed to STDERR by default but they can be redirected to a file.
 In bash shell you would write something like:
 .PP
@@ -101,7 +101,7 @@ with ;; so you can also import the log file into a spread sheet for further anal
 
 .SH "FEATURES"
 .PP
-Grig @VERSION@ supports the most commonly used CAT command implemented by hamlib. These
+Grig @VERSION@ supports the most commonly used CAT command implemented by Hamlib. These
 include frequency, mode, filter and various level settings. Please note that not all
 features have been thoroughly tested since I don't have access to any modern high\-end
 radios. Therefore, comments regarding success or failure in using grig will be highly
@@ -138,13 +138,13 @@ settings.
 Multiple Radios
 Grig can control only one radio at the time. There are, however, no problems in
 starting several instances of grig as long as they do not try to control the
-same radio. An exception to this is the RPC\-rig backend in which case
-the rpc rig daemon will act as a server while grig or any other hamlib
+same radio. An exception to this is the \fINET rigctl\fR backend in which case
+the rpc rig daemon will act as a server while grig or any other Hamlib
 frontends will act as a clients.
 .TP
 Power OFF State
 On some radios, grig does not cope very well with the power off state. It is yet
-not known whether this is a bug in the hamlib backend or in grig and we will
+not known whether this is a bug in the Hamlib backend or in grig and we will
 definitely appreciate your input.
 The situation gets even more complicated due to the fact that different radios
 behave in a different ways when they are powered OFF; some of them will continue to
@@ -167,7 +167,7 @@ Written by Alexandru Csete, OZ9AEC.
 .SH "REPORTING BUGS"
 Report bugs to \fB<groundstation\-developer@lists.sourcforge.net>\fR.
 .br
-Bugs related to hamlib should be reported directly to the hamlib developers at
+Bugs related to Hamlib should be reported directly to the Hamlib developers at
 \fB<hamlib\-developer@lists.sourceforge.net>\fR.
 
 .SH "COPYRIGHT"
