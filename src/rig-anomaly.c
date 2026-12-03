@@ -88,27 +88,27 @@ static const anomaly_count_t ANOMALY_COUNT_MAX = {
  * This table defines the periods in seconds during which
  * anomalies are accumulated.
  */
-static const anomaly_period_t ANOMALY_COUNT_PERIOD = {
-	0.00,      /*  RIG_CMD_NONE          */
-	2.00,      /*  RIG_CMD_GET_FREQ_1    */
-	2.00,      /*  RIG_CMD_SET_FREQ_1    */
-	2.00,      /*  RIG_CMD_GET_FREQ_2    */
-	2.00,      /*  RIG_CMD_SET_FREQ_2    */
- 	5.00,      /*  RIG_CMD_GET_RIT       */
-	5.00,      /*  RIG_CMD_SET_RIT       */
-	5.00,      /*  RIG_CMD_GET_XIT       */
-	5.00,      /*  RIG_CMD_SET_XIT       */
-	10.0,      /*  RIG_CMD_GET_VFO       */
-	10.0,      /*  RIG_CMD_SET_VFO       */
-	10.0,      /*  RIG_CMD_GET_PSTAT     */
-	10.0,      /*  RIG_CMD_SET_PSTAT     */
-	10.0,      /*  RIG_CMD_GET_PTT       */
-	10.0,      /*  RIG_CMD_SET_PTT       */
-	10.0,      /*  RIG_CMD_GET_MODE      */
-	10.0,      /*  RIG_CMD_SET_MODE      */
-	10.0,      /*  RIG_CMD_GET_STRENGTH  */
-	10.0       /*  RIG_CMD_GET_PWR       */
-};
+//static const anomaly_period_t ANOMALY_COUNT_PERIOD = {
+//	0.00,      /*  RIG_CMD_NONE          */
+//	2.00,      /*  RIG_CMD_GET_FREQ_1    */
+//	2.00,      /*  RIG_CMD_SET_FREQ_1    */
+//	2.00,      /*  RIG_CMD_GET_FREQ_2    */
+//	2.00,      /*  RIG_CMD_SET_FREQ_2    */
+//	5.00,      /*  RIG_CMD_GET_RIT       */
+//	5.00,      /*  RIG_CMD_SET_RIT       */
+//	5.00,      /*  RIG_CMD_GET_XIT       */
+//	5.00,      /*  RIG_CMD_SET_XIT       */
+//	10.0,      /*  RIG_CMD_GET_VFO       */
+//	10.0,      /*  RIG_CMD_SET_VFO       */
+//	10.0,      /*  RIG_CMD_GET_PSTAT     */
+//	10.0,      /*  RIG_CMD_SET_PSTAT     */
+//	10.0,      /*  RIG_CMD_GET_PTT       */
+//	10.0,      /*  RIG_CMD_SET_PTT       */
+//	10.0,      /*  RIG_CMD_GET_MODE      */
+//	10.0,      /*  RIG_CMD_SET_MODE      */
+//	10.0,      /*  RIG_CMD_GET_STRENGTH  */
+//	10.0       /*  RIG_CMD_GET_PWR       */
+//};
 
 
 /** \brief The anomaly occurrence table.
