@@ -145,7 +145,7 @@ rig_gui_message_window_init  ()
 		/* do some init stuff */
 
 
-		hbox = gtk_hbox_new (FALSE, 10);
+		hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 10);
 		gtk_box_pack_start (GTK_BOX (hbox),
 					     create_message_list (),
 					     TRUE,
@@ -162,17 +162,17 @@ rig_gui_message_window_init  ()
 		window = gtk_dialog_new_with_buttons (_("Grig Message Window"),
 						      NULL,
 						      GTK_DIALOG_DESTROY_WITH_PARENT,
-						      GTK_STOCK_OPEN,
+						      _("_Open"),
 						      GTK_RESPONSE_YES,  /* cheating */
-						      GTK_STOCK_CLEAR,
+						      _("_Clear"),
 						      GTK_RESPONSE_NO,   /* cheating */
-						      GTK_STOCK_CLOSE,
+						      _("_Close"),
 						      GTK_RESPONSE_CLOSE,
 						      NULL);
 		
 		gtk_window_set_default_size (GTK_WINDOW (window), 700, 300);
 
-		gtk_container_add (GTK_CONTAINER (GTK_DIALOG(window)->vbox), hbox);
+		gtk_container_add (GTK_CONTAINER (gtk_dialog_get_content_area (GTK_DIALOG (window))), hbox);
 
 		/* connect response signal */
 		g_signal_connect (G_OBJECT (window), "response",
@@ -239,7 +239,7 @@ void
 rig_gui_message_window_hide  ()
 {
 	if (visible) {
-		gtk_widget_hide_all (window);
+		gtk_widget_hide (window); /* gtk_widget_hide_all removed in GTK3 */
 		visible = FALSE;
 	}
 }
@@ -368,7 +368,7 @@ message_window_response (GtkWidget *widget,
 
 		/* close button */
 	case GTK_RESPONSE_CLOSE:
-		gtk_widget_hide_all (widget);
+		gtk_widget_hide (widget); /* gtk_widget_hide_all removed in GTK3 */
 		visible = FALSE;
 		break;
 
@@ -407,8 +407,8 @@ load_debug_file ()
 	dialog = gtk_file_chooser_dialog_new (_("Open Debug File"),
 					      GTK_WINDOW (grigapp),
 					      GTK_FILE_CHOOSER_ACTION_OPEN,
-					      GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-					      GTK_STOCK_OPEN, GTK_RESPONSE_ACCEPT,
+					      _("_Cancel"), GTK_RESPONSE_CANCEL,
+					      _("_Open"), GTK_RESPONSE_ACCEPT,
 					      NULL);
 
 	if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_ACCEPT) {
@@ -644,122 +644,139 @@ create_message_summary ()
 
 	/* create labels */
 	hamliblabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (hamliblabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (hamliblabel), 1.0);
 
 	griglabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (griglabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (griglabel), 1.0);
 
 	otherlabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (otherlabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (otherlabel), 1.0);
 
 
 	buglabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (buglabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (buglabel), 1.0);
 
 	errlabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (errlabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (errlabel), 1.0);
 
 	warnlabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (warnlabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (warnlabel), 1.0);
 
 	verblabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (verblabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (verblabel), 1.0);
 
 	tracelabel = gtk_label_new ("0");
-	gtk_misc_set_alignment (GTK_MISC (tracelabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (tracelabel), 1.0);
 
 	sumlabel = gtk_label_new (NULL);
 	gtk_label_set_use_markup (GTK_LABEL (sumlabel), TRUE);
 	gtk_label_set_markup (GTK_LABEL (sumlabel), "<b>0</b>");
-	gtk_misc_set_alignment (GTK_MISC (sumlabel), 1.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (sumlabel), 1.0);
 
-	/* create table and add widgets */
-	table = gtk_table_new (10, 2, TRUE);
-	gtk_table_set_col_spacings (GTK_TABLE (table), 5);
+	/* create grid and add widgets */
+	table = gtk_grid_new ();
+	gtk_grid_set_row_homogeneous (GTK_GRID (table), TRUE);
+	gtk_grid_set_column_homogeneous (GTK_GRID (table), TRUE);
+	gtk_grid_set_column_spacing (GTK_GRID (table), 5);
 	gtk_container_set_border_width (GTK_CONTAINER (table), 10);
 
 	label = gtk_label_new (_("Hamlib"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 0, 1);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
 
 	label = gtk_label_new (_("Grig"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 1, 2);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
 
 	label = gtk_label_new (_("Other"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 2, 3);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
 
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   gtk_hseparator_new (),
-				   0, 2, 3, 4);
+	{
+		GtkWidget *sep = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+		gtk_widget_set_hexpand (sep, TRUE);
+		gtk_widget_set_vexpand (sep, TRUE);
+		gtk_grid_attach (GTK_GRID (table), sep, 0, 3, 2, 1);
+	}
 
 	label = gtk_label_new (_("Bugs"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 4, 5);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 4, 1, 1);
 
 	label = gtk_label_new (_("Errors"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 5, 6);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 5, 1, 1);
 
 	label = gtk_label_new (_("Warning"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 6, 7);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 6, 1, 1);
 
 	label = gtk_label_new (_("Verbose"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 7, 8);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 7, 1, 1);
 
 	label = gtk_label_new (_("Trace"));
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 8, 9);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 8, 1, 1);
 
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   gtk_hseparator_new (),
-				   0, 2, 9, 10);
+	{
+		GtkWidget *sep = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+		gtk_widget_set_hexpand (sep, TRUE);
+		gtk_widget_set_vexpand (sep, TRUE);
+		gtk_grid_attach (GTK_GRID (table), sep, 0, 9, 2, 1);
+	}
 
 	label = gtk_label_new (NULL);
-	gtk_misc_set_alignment (GTK_MISC (label), 0.0, 0.5);
+	gtk_label_set_xalign (GTK_LABEL (label), 0.0);
 	gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 	gtk_label_set_markup (GTK_LABEL (label), _("<b>Total</b>"));
-	gtk_table_attach_defaults (GTK_TABLE (table),
-				   label,
-				   0, 1, 10, 11);
+	gtk_widget_set_hexpand (label, TRUE);
+	gtk_widget_set_vexpand (label, TRUE);
+	gtk_grid_attach (GTK_GRID (table), label, 0, 10, 1, 1);
 
-	gtk_table_attach_defaults (GTK_TABLE (table), hamliblabel,
-				   1, 2, 0, 1);
-	gtk_table_attach_defaults (GTK_TABLE (table), griglabel,
-				   1, 2, 1, 2);
-	gtk_table_attach_defaults (GTK_TABLE (table), otherlabel,
-				   1, 2, 2, 3);
-	gtk_table_attach_defaults (GTK_TABLE (table), buglabel,
-				   1, 2, 4, 5);
-	gtk_table_attach_defaults (GTK_TABLE (table), errlabel,
-				   1, 2, 5, 6);
-	gtk_table_attach_defaults (GTK_TABLE (table), warnlabel,
-				   1, 2, 6, 7);
-	gtk_table_attach_defaults (GTK_TABLE (table), verblabel,
-				   1, 2, 7, 8);
-	gtk_table_attach_defaults (GTK_TABLE (table), tracelabel,
-				   1, 2, 8, 9);
-	gtk_table_attach_defaults (GTK_TABLE (table), sumlabel,
-				   1, 2, 10, 11);
+	gtk_widget_set_hexpand (hamliblabel, TRUE);
+	gtk_widget_set_vexpand (hamliblabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), hamliblabel, 1, 0, 1, 1);
+	gtk_widget_set_hexpand (griglabel, TRUE);
+	gtk_widget_set_vexpand (griglabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), griglabel, 1, 1, 1, 1);
+	gtk_widget_set_hexpand (otherlabel, TRUE);
+	gtk_widget_set_vexpand (otherlabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), otherlabel, 1, 2, 1, 1);
+	gtk_widget_set_hexpand (buglabel, TRUE);
+	gtk_widget_set_vexpand (buglabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), buglabel, 1, 4, 1, 1);
+	gtk_widget_set_hexpand (errlabel, TRUE);
+	gtk_widget_set_vexpand (errlabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), errlabel, 1, 5, 1, 1);
+	gtk_widget_set_hexpand (warnlabel, TRUE);
+	gtk_widget_set_vexpand (warnlabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), warnlabel, 1, 6, 1, 1);
+	gtk_widget_set_hexpand (verblabel, TRUE);
+	gtk_widget_set_vexpand (verblabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), verblabel, 1, 7, 1, 1);
+	gtk_widget_set_hexpand (tracelabel, TRUE);
+	gtk_widget_set_vexpand (tracelabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), tracelabel, 1, 8, 1, 1);
+	gtk_widget_set_hexpand (sumlabel, TRUE);
+	gtk_widget_set_vexpand (sumlabel, TRUE);
+	gtk_grid_attach (GTK_GRID (table), sumlabel, 1, 10, 1, 1);
 
 	/* frame around the table */
 	frame = gtk_frame_new (_(" Summary "));

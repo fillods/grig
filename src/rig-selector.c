@@ -110,7 +110,7 @@ rig_selector_execute ()
     gtk_tree_selection_set_mode (sel, GTK_SELECTION_SINGLE);
     
     /* connect button */
-    conbut = gtk_button_new_from_stock (GTK_STOCK_CONNECT);
+    conbut = gtk_button_new_with_mnemonic (_("_Connect"));
     gtk_widget_set_sensitive (conbut, FALSE);
     gtk_widget_set_tooltip_text (conbut,
                           _("Connect to the selected radio."
@@ -120,12 +120,12 @@ rig_selector_execute ()
                             "window will be loaded."));
     
     /* cancel button */
-    cancbut = gtk_button_new_from_stock (GTK_STOCK_CANCEL);
+    cancbut = gtk_button_new_with_mnemonic (_("_Cancel"));
     gtk_widget_set_tooltip_text (cancbut,
                           _("Cancel radio selection. This will end grig."));
     
     /* add button */
-    newbut = gtk_button_new_from_stock (GTK_STOCK_ADD);
+    newbut = gtk_button_new_with_mnemonic (_("_Add"));
     gtk_widget_set_tooltip_text (newbut,
                           _("Add a new radio to the list."
                             "A new configuration window will be shown allowing "
@@ -133,21 +133,21 @@ rig_selector_execute ()
                             "settings."));
     
     /* delete button */
-    delbut = gtk_button_new_from_stock (GTK_STOCK_DELETE);
+    delbut = gtk_button_new_with_mnemonic (_("_Delete"));
     gtk_widget_set_sensitive (delbut, FALSE);
     gtk_widget_set_tooltip_text (delbut,
                           _("Delete the currently selected radio."));
     
     /* edit button */
-    editbut = gtk_button_new_from_stock (GTK_STOCK_EDIT);
+    editbut = gtk_button_new_with_mnemonic (_("_Edit"));
     gtk_widget_set_sensitive (editbut, FALSE);
     gtk_widget_set_tooltip_text (editbut,
                           _("Edit the settings for the currently selected radio."));
     
     /* button box*/
-    butbox1 = gtk_hbutton_box_new ();
+    butbox1 = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
     gtk_button_box_set_layout (GTK_BUTTON_BOX (butbox1), GTK_BUTTONBOX_START);
-    butbox2 = gtk_hbutton_box_new ();
+    butbox2 = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
     gtk_button_box_set_layout (GTK_BUTTON_BOX (butbox2), GTK_BUTTONBOX_END);
     gtk_box_set_spacing (GTK_BOX (butbox2), 10);
     gtk_container_add (GTK_CONTAINER (butbox1), newbut);
@@ -159,11 +159,11 @@ rig_selector_execute ()
     
     
     /* vertical box */
-    vbox = gtk_vbox_new (FALSE, 10);
+    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 10);
     gtk_box_pack_start (GTK_BOX (vbox), swin, TRUE, TRUE, 0);
     gtk_box_pack_start (GTK_BOX (vbox), butbox1, FALSE, FALSE, 0);
     gtk_box_pack_end (GTK_BOX (vbox), butbox2, FALSE, FALSE, 0);
-    gtk_box_pack_end (GTK_BOX (vbox), gtk_hseparator_new (), FALSE, FALSE, 0);
+    gtk_box_pack_end (GTK_BOX (vbox), gtk_separator_new (GTK_ORIENTATION_HORIZONTAL), FALSE, FALSE, 0);
 
     /* create window */
     window = gtk_window_new (GTK_WINDOW_TOPLEVEL);
