@@ -254,6 +254,7 @@ manage_debug_message (debug_msg_src_t source,
            message);
 
     g_free(msg_time);
+    g_date_time_unref(tval);
 }
 
 
