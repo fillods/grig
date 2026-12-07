@@ -690,7 +690,7 @@ rig_gui_info_create_tunstep_frame  ()
 	GtkWidget *label;
 	guint      i,j;
 	gchar     *text;
-	gchar     *buffer;
+	GString   *modes;
 
 	/* Create a table with enough rows to show the
 	   max possible number of unique tuning steps.
@@ -723,9 +723,6 @@ rig_gui_info_create_tunstep_frame  ()
 	/* for each available tuning ste */
 	for (i = 0; i < HAMLIB_TSLSTSIZ; i++) {
 
-		gboolean firsthit = TRUE;   /* indicates whether found mode is the first one
-					       for the current tuning step. */
-
 		/* if tuning step is zero stop
 		   (note that the RIG_IS_TS_END macro seem to be
 		   buggy, at least when used on the dummy backend
@@ -748,32 +745,31 @@ rig_gui_info_create_tunstep_frame  ()
 			gtk_grid_attach (GTK_GRID (table), label, 0, i+1, 1, 1);
 			g_free (text);
 
-			/* for each mode */
-			for (j = 0; j < 16; j++) {
+			/* for each mode bit (rmode_t is 64 bits wide) */
+			modes = g_string_new (NULL);
+			for (j = 0; j < 8 * sizeof (rmode_t); j++) {
 
-				/* if the mode is in the bitfield for this tuning step */
-				if (myrig->caps->tuning_steps[i].modes & (1 << j)) {
+				rmode_t     mode = (rmode_t) 1 << j;
+				const char *name;
 
-					/* append mode string to text buffer;
-					   note that the first mode requires
-					   special attention, since text is empty.
-					*/
-					if (!firsthit) {
-						buffer = g_strdup_printf ("%s %s", text, MODE_STR[j]);
-						g_free (text);
-					}
-					else {
-						buffer = g_strdup_printf ("%s", MODE_STR[j]);
-						firsthit = FALSE;
-					}
-					text = g_strdup (buffer);
-					g_free (buffer);
-				}
+				/* skip modes not in the bitfield for this tuning step */
+				if (!(myrig->caps->tuning_steps[i].modes & mode))
+					continue;
 
+				/* skip bits that hamlib has no name for */
+				name = rig_strrmode (mode);
+				if (name == NULL || name[0] == '\0')
+					continue;
+
+				/* append mode name, space separated */
+				if (modes->len > 0)
+					g_string_append_c (modes, ' ');
+				g_string_append (modes, name);
 			}
 
 			/* create label containing the modes */
-			label = gtk_label_new (text);
+			label = gtk_label_new (modes->str);
+			g_string_free (modes, TRUE);
 			gtk_label_set_xalign (GTK_LABEL (label), 0.0);
 			gtk_widget_set_hexpand (label, TRUE);
 			gtk_widget_set_vexpand (label, TRUE);
@@ -890,6 +886,7 @@ rig_gui_info_create_frontend_frame ()
 				g_free (buffer);
 			}
 			else {
+				g_free (text);
 				text = g_strdup_printf ("-%ddB", data);
 			}
 
