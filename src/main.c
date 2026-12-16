@@ -382,9 +382,6 @@ main (int argc, char *argv[])
 		return 1;
 	}
 
-    /* install key press event handler */
-    key_press_handler_init ();
-
 	/* check whether the debug level is something meaningful
 	   (it could be set to something junk by user); if yes, set
 	   debuglevel, otherwise use RIG_DEBUG_WARN.
@@ -398,6 +395,9 @@ main (int argc, char *argv[])
 
 	/* create application */
 	grigapp = grig_app_create (rignum);
+
+	/* install key press event handler */
+	key_press_handler_init (grigapp);
 
 	/* add contents */
 	gtk_container_add (GTK_CONTAINER (grigapp), rig_gui_create ());
@@ -531,9 +531,6 @@ grig_app_destroy    (GtkWidget *widget,
 	/* set debug level to TRACE */
 	grig_debug_set_level (RIG_DEBUG_TRACE);
 
-    /* remove key press event handler */
-    key_press_handler_close ();
-    
 	/* stop daemons */
 	rig_daemon_stop ();
 
