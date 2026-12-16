@@ -2,12 +2,12 @@
 # Copyright (C) 2009 Alexandru Csete <csete@users.sourceforge.net> 
 # This file is distributed under the same license as the grig package.
 # Alexandru Csete <csete@users.sourceforge.net>, 2009
-# Stephane Fillod <fillods@users.sourceforge.net>, 2008
+# Stephane Fillod <fillods@users.sourceforge.net>, 2026
 msgid ""
 msgstr ""
 "Project-Id-Version: grig 0.9.2~git\n"
 "Report-Msgid-Bugs-To: groundstation-developer@lists.sourcforge.net\n"
-"POT-Creation-Date: 2026-12-03 16:02+0100\n"
+"POT-Creation-Date: 2026-12-16 12:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1396,24 +1396,23 @@ msgstr ""
 msgid "Preamp level"
 msgstr ""
 
-#: src/rig-gui-ctrl2.c:86 src/rig-gui-info-data.h:172
+#: src/rig-gui-ctrl2.c:86
 msgid "AM"
 msgstr ""
 
 #: src/rig-gui-ctrl2.c:87 src/rig-gui-info-data.h:165
-#: src/rig-gui-info-data.h:173
 msgid "CW"
 msgstr ""
 
-#: src/rig-gui-ctrl2.c:88 src/rig-gui-info-data.h:174
+#: src/rig-gui-ctrl2.c:88
 msgid "USB"
 msgstr ""
 
-#: src/rig-gui-ctrl2.c:89 src/rig-gui-info-data.h:175
+#: src/rig-gui-ctrl2.c:89
 msgid "LSB"
 msgstr ""
 
-#: src/rig-gui-ctrl2.c:90 src/rig-gui-info-data.h:176
+#: src/rig-gui-ctrl2.c:90
 msgid "RTTY"
 msgstr ""
 
@@ -1457,7 +1456,7 @@ msgstr ""
 msgid "ECLSB"
 msgstr ""
 
-#: src/rig-gui-ctrl2.c:101 src/rig-gui-info-data.h:187
+#: src/rig-gui-ctrl2.c:101
 msgid "FAX"
 msgstr ""
 
@@ -1574,21 +1573,21 @@ msgstr ""
 msgid "<b>LEVEL</b>"
 msgstr ""
 
-#: src/rig-gui-info.c:354 src/rig-gui-info.c:955
+#: src/rig-gui-info.c:354 src/rig-gui-info.c:952
 msgid "<b>READ</b>"
 msgstr ""
 
-#: src/rig-gui-info.c:361 src/rig-gui-info.c:962
+#: src/rig-gui-info.c:361 src/rig-gui-info.c:959
 msgid "<b>WRITE</b>"
 msgstr ""
 
-#: src/rig-gui-info.c:387 src/rig-gui-info.c:397 src/rig-gui-info.c:988
-#: src/rig-gui-info.c:998 src/rig-gui-info.c:1074
+#: src/rig-gui-info.c:387 src/rig-gui-info.c:397 src/rig-gui-info.c:985
+#: src/rig-gui-info.c:995 src/rig-gui-info.c:1071
 msgid "-"
 msgstr ""
 
-#: src/rig-gui-info.c:393 src/rig-gui-info.c:403 src/rig-gui-info.c:994
-#: src/rig-gui-info.c:1004 src/rig-gui-info.c:1080
+#: src/rig-gui-info.c:393 src/rig-gui-info.c:403 src/rig-gui-info.c:991
+#: src/rig-gui-info.c:1001 src/rig-gui-info.c:1077
 msgid "X"
 msgstr ""
 
@@ -1653,27 +1652,27 @@ msgstr ""
 msgid "<b>MODES</b>"
 msgstr ""
 
-#: src/rig-gui-info.c:818
+#: src/rig-gui-info.c:814
 msgid "PREAMP:"
 msgstr ""
 
-#: src/rig-gui-info.c:864
+#: src/rig-gui-info.c:860
 msgid "ATT:"
 msgstr ""
 
-#: src/rig-gui-info.c:908
+#: src/rig-gui-info.c:905
 msgid "Front End"
 msgstr ""
 
-#: src/rig-gui-info.c:946
+#: src/rig-gui-info.c:943
 msgid "<b>FUNCTION</b>"
 msgstr ""
 
-#: src/rig-gui-info.c:1038
+#: src/rig-gui-info.c:1035
 msgid "<b>VFO OP</b>"
 msgstr ""
 
-#: src/rig-gui-info.c:1047
+#: src/rig-gui-info.c:1044
 msgid "<b>SET</b>"
 msgstr ""
 
@@ -1995,95 +1994,55 @@ msgstr ""
 msgid "JAP"
 msgstr ""
 
-#: src/rig-gui-info-data.h:177
-msgid "FM"
-msgstr ""
-
-#: src/rig-gui-info-data.h:178
-msgid "WFM"
-msgstr ""
-
-#: src/rig-gui-info-data.h:179
-msgid "CWR"
-msgstr ""
-
-#: src/rig-gui-info-data.h:180
-msgid "RTTYR"
-msgstr ""
-
-#: src/rig-gui-info-data.h:181
-msgid "AMS"
-msgstr ""
-
-#: src/rig-gui-info-data.h:182
-msgid "PKTLSB"
-msgstr ""
-
-#: src/rig-gui-info-data.h:183
-msgid "PKTUSB"
-msgstr ""
-
-#: src/rig-gui-info-data.h:184
-msgid "PKTFM"
-msgstr ""
-
-#: src/rig-gui-info-data.h:185
-msgid "ECSSUSB"
-msgstr ""
-
-#: src/rig-gui-info-data.h:186
-msgid "ECSSLSB"
-msgstr ""
-
-#: src/rig-gui-info-data.h:193
+#: src/rig-gui-info-data.h:172
 msgid "COPY A=B"
 msgstr ""
 
-#: src/rig-gui-info-data.h:194
+#: src/rig-gui-info-data.h:173
 msgid "XCHG A/B"
 msgstr ""
 
-#: src/rig-gui-info-data.h:195
+#: src/rig-gui-info-data.h:174
 msgid "VFO->MEM"
 msgstr ""
 
-#: src/rig-gui-info-data.h:196
+#: src/rig-gui-info-data.h:175
 msgid "MEM->VFO"
 msgstr ""
 
-#: src/rig-gui-info-data.h:197
+#: src/rig-gui-info-data.h:176
 msgid "MEMCLEAR"
 msgstr ""
 
-#: src/rig-gui-info-data.h:198
+#: src/rig-gui-info-data.h:177
 msgid "UP"
 msgstr ""
 
-#: src/rig-gui-info-data.h:199
+#: src/rig-gui-info-data.h:178
 msgid "DOWN"
 msgstr ""
 
-#: src/rig-gui-info-data.h:200
+#: src/rig-gui-info-data.h:179
 msgid "BAND UP"
 msgstr ""
 
-#: src/rig-gui-info-data.h:201
+#: src/rig-gui-info-data.h:180
 msgid "BAND DOWN"
 msgstr ""
 
-#: src/rig-gui-info-data.h:202
+#: src/rig-gui-info-data.h:181
 msgid "LEFT"
 msgstr ""
 
-#: src/rig-gui-info-data.h:203
+#: src/rig-gui-info-data.h:182
 msgid "RIGHT"
 msgstr ""
 
-#: src/rig-gui-info-data.h:204
+#: src/rig-gui-info-data.h:183
 msgid "TUNE"
 msgstr ""
 
-#: src/rig-gui-info-data.h:205
+#: src/rig-gui-info-data.h:184
 msgid "TOGGLE"
 msgstr ""
 

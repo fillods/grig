@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grig\n"
 "Report-Msgid-Bugs-To: groundstation-developer@lists.sourcforge.net\n"
-"POT-Creation-Date: 2026-09-20 10:44+0200\n"
+"POT-Creation-Date: 2026-12-16 12:52+0100\n"
 "PO-Revision-Date: 2011-12-06 13:31+0000\n"
 "Last-Translator: Jan Simon <Unknown>\n"
 "Language-Team: German <de@li.org>\n"
@@ -64,7 +64,7 @@ msgstr ""
 "MA 02110-1301\n"
 "USA.\n"
 
-#: src/grig-about.c:91 src/rig-gui-message-window.c:687
+#: src/grig-about.c:91 src/rig-gui-message-window.c:689
 msgid "Grig"
 msgstr "Grig"
 
@@ -349,37 +349,37 @@ msgstr "Tastendruck-Handler wird initialisiert"
 msgid "Closing key press handler"
 msgstr "Tastendruck-Handler wird beendet"
 
-#: src/main.c:170
+#: src/main.c:171
 msgid "Grig can not find some necessary data files.\n"
 msgstr "Grig kann die nötigen Datendateien nicht finden.\n"
 
-#: src/main.c:171
+#: src/main.c:172
 msgid "This usually means that your installation is incomplete.\n"
 msgstr ""
 "Dies bedeutet normalerweise, dass Ihre Installation nicht komplett ist.\n"
 
-#: src/main.c:172 src/main.c:350
+#: src/main.c:173 src/main.c:351
 msgid "Sorry... but I can not continue..."
 msgstr "Entschuldigung… aber ich kann nicht fortfahren…"
 
-#: src/main.c:348
+#: src/main.c:349
 msgid "Grig configuration check failed!\n"
 msgstr "Grig-Konfigurationstest fehlgeschlagen!\n"
 
-#: src/main.c:349
+#: src/main.c:350
 msgid "This usually means that your configuration is broken.\n"
 msgstr "Dies bedeutet normalerweise, dass Ihre Konfiguration defekt ist.\n"
 
-#: src/main.c:352
+#: src/main.c:353
 msgid "Proposed solutions:\n"
 msgstr "Vorgeschlagene Lösungen:\n"
 
-#: src/main.c:439
+#: src/main.c:440
 #, c-format
 msgid "GRIG: %s %s"
 msgstr "GRIG: %s %s"
 
-#: src/main.c:484
+#: src/main.c:485
 #, c-format
 msgid ""
 "Received signal %d\n"
@@ -388,7 +388,7 @@ msgstr ""
 "Signal %d empfangen\n"
 "Sauberes Beenden wird versucht…"
 
-#: src/main.c:560
+#: src/main.c:561
 msgid ""
 "Usage: grig [OPTION]...\n"
 "\n"
@@ -396,75 +396,75 @@ msgstr ""
 "Benutzung: grig [OPTION]...\n"
 "\n"
 
-#: src/main.c:561
+#: src/main.c:562
 msgid "  -m, --model=ID              select radio model number; see --list\n"
 msgstr ""
 "  -m, --model=ID              Gerätemodellnummer auswählen; siehe --list\n"
 
-#: src/main.c:563
+#: src/main.c:564
 msgid "  -r, --rig-file=DEVICE       set device of the radio, eg. /dev/ttyS0\n"
 msgstr ""
 "  -r, --rig-file=DEVICE       Schnittstelle des Geräts einstellen, z.B /dev/"
 "ttyS0\n"
 
-#: src/main.c:565
+#: src/main.c:566
 msgid "  -s, --speed=BAUD            set transfer rate (serial port only)\n"
 msgstr ""
 "  -s, --speed=BAUD            Übertragungsrate einstellen (nur bei seriellen "
 "Port)\n"
 
-#: src/main.c:567
+#: src/main.c:568
 msgid "  -c, --civaddr=ID            set CI-V address (decimal, ICOM only)\n"
 msgstr ""
 "  -c, --civaddr=ID            CI-V-Adresse einstellen (dezimal, nur ICOM)\n"
 
-#: src/main.c:569
+#: src/main.c:570
 msgid ""
 "  -C, --set-conf=param=val    set config parameter (same as in rigctl)\n"
 msgstr ""
 "  -C, --set-conf=param=val    Konfigurationsparameter einstellen (selbe wie "
 "in rigctl)\n"
 
-#: src/main.c:571
+#: src/main.c:572
 msgid "  -d, --debug=LEVEL           set hamlib debug level (0..5)\n"
 msgstr "  -d, --debug=LEVEL          Hamlib Debug-Level einstellen (0..5)\n"
 
-#: src/main.c:573
+#: src/main.c:574
 msgid "  -D, --delay=val             set delay between commands in msec\n"
 msgstr ""
 "  -D, --delay=val             Pause zwischen Befehlen in ms einstellen\n"
 
-#: src/main.c:575
+#: src/main.c:576
 msgid "  -n, --nothread              start daemon without using threads\n"
 msgstr ""
 "  -n, --nothread              Dämon ohne Benutzung von Threads starten\n"
 
-#: src/main.c:577
+#: src/main.c:578
 msgid "  -l, --list                  list supported radios and exit\n"
 msgstr ""
 "  -l, --list                  Unterstützte Geräte auflisten und Beenden\n"
 
-#: src/main.c:579
+#: src/main.c:580
 msgid "  -p, --enable-ptt            enable PTT button\n"
 msgstr "  -p, --enable-ptt            PTT-Knopf aktivieren\n"
 
-#: src/main.c:581
+#: src/main.c:582
 msgid "  -P, --enable-pwr            enable POWER button\n"
 msgstr "  -P, --enable-pwr            POWER-Knopf aktivieren\n"
 
-#: src/main.c:583
+#: src/main.c:584
 msgid "  -h, --help                  show this help message and exit\n"
 msgstr "  -h, --help                  Diese Hilfe anzeigen und beenden\n"
 
-#: src/main.c:585
+#: src/main.c:586
 msgid "  -v, --version               show version information and exit\n"
 msgstr "  -v, --version               Version anzeigen und beenden\n"
 
-#: src/main.c:588
+#: src/main.c:589
 msgid "Example:"
 msgstr "Beispiel:"
 
-#: src/main.c:590
+#: src/main.c:591
 msgid ""
 "Start grig using YAESU FT-990 connected to the first serial port, using 4800 "
 "baud and debug level set to warning:"
@@ -472,15 +472,15 @@ msgstr ""
 "Grig starten, mit einem YAESU FT-990 an den ersten seriellen Port "
 "angeschlossen, Übertragungsrate 4800 und Debug-Level auf Warnung:"
 
-#: src/main.c:596
+#: src/main.c:597
 msgid "or if you prefer the long options:"
 msgstr "oder wenn Sie lange Optionen bevorzugen:"
 
-#: src/main.c:601
+#: src/main.c:602
 msgid "It is usually enough to specify the model ID and the DEVICE."
 msgstr "Normalerweise reicht es, die Modell-ID und das DEVICE anzugeben"
 
-#: src/main.c:604
+#: src/main.c:605
 msgid ""
 "If you start grig without any options it will use the Dummy backend and set "
 "the debug level to RIG_DEBUG_NONE. If you don't specify the transfer rate "
@@ -493,53 +493,53 @@ msgstr ""
 "Auch falls Sie einen Wert angeben, kann dieser vom Backend überschrieben "
 "werden."
 
-#: src/main.c:614
+#: src/main.c:615
 msgid "Debug levels:"
 msgstr "Debug-Level:"
 
-#: src/main.c:616
+#: src/main.c:617
 msgid "   0    No debug, keep quiet.\n"
 msgstr "   0    Kein Debug, stumm bleiben.\n"
 
-#: src/main.c:617
+#: src/main.c:618
 msgid "   1    Serious bug.\n"
 msgstr "   1    Ernster Bug.\n"
 
-#: src/main.c:618
+#: src/main.c:619
 msgid "   2    Error case (e.g. protocol, memory allocation).\n"
 msgstr "   2    Fehlerfall (z.B. Protokoll, Speicherzuweisung).\n"
 
-#: src/main.c:619
+#: src/main.c:620
 msgid "   3    Warnings.\n"
 msgstr "   3    Warnungen.\n"
 
-#: src/main.c:620
+#: src/main.c:621
 msgid "   4    Verbose information.\n"
 msgstr "   4    Ausführliche Informationen.\n"
 
-#: src/main.c:621
+#: src/main.c:622
 msgid "   5    Trace.\n"
 msgstr "   5    Verfolgen.\n"
 
-#: src/main.c:633
+#: src/main.c:634
 #, c-format
 msgid "grig %s\n"
 msgstr "grig %s\n"
 
-#: src/main.c:634
+#: src/main.c:635
 msgid "Graphical User Interface for the Hamradio Control Libraries."
 msgstr ""
 "Grafische Benutzeroberfläche für die Amateurfunksteuerungsbibliotheken."
 
-#: src/main.c:637
+#: src/main.c:638
 msgid "Copyright (C)  2001-2007  Alexandru Csete."
 msgstr "Copyright (C)  2001-2007  Alexandru Csete."
 
-#: src/main.c:639
+#: src/main.c:640
 msgid "This is free software; see the source for copying conditions. "
 msgstr "Dies ist freie Software; siehe Quelltext für die Lizenzbedingungen. "
 
-#: src/main.c:641
+#: src/main.c:642
 msgid ""
 "There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A "
 "PARTICULAR PURPOSE."
@@ -547,7 +547,7 @@ msgstr ""
 "Es gibt KEINE Garantie; selbst nicht für die MARKTFÄHIGKEIT oder der EIGNUNG "
 "FÜR EINEN BESTIMMTEN ZWECK."
 
-#: src/main.c:687
+#: src/main.c:688
 msgid "   ID  Manufacturer     Model                  Version    Status\n"
 msgstr ""
 
@@ -1602,24 +1602,23 @@ msgstr "PREAMP AUS"
 msgid "Preamp level"
 msgstr "Vorverstärker-Level"
 
-#: src/rig-gui-ctrl2.c:86 src/rig-gui-info-data.h:172
+#: src/rig-gui-ctrl2.c:86
 msgid "AM"
 msgstr "AM"
 
 #: src/rig-gui-ctrl2.c:87 src/rig-gui-info-data.h:165
-#: src/rig-gui-info-data.h:173
 msgid "CW"
 msgstr "CW"
 
-#: src/rig-gui-ctrl2.c:88 src/rig-gui-info-data.h:174
+#: src/rig-gui-ctrl2.c:88
 msgid "USB"
 msgstr "USB"
 
-#: src/rig-gui-ctrl2.c:89 src/rig-gui-info-data.h:175
+#: src/rig-gui-ctrl2.c:89
 msgid "LSB"
 msgstr "LSB"
 
-#: src/rig-gui-ctrl2.c:90 src/rig-gui-info-data.h:176
+#: src/rig-gui-ctrl2.c:90
 msgid "RTTY"
 msgstr "RTTY"
 
@@ -1663,7 +1662,7 @@ msgstr "ECUSB"
 msgid "ECLSB"
 msgstr "ECLSB"
 
-#: src/rig-gui-ctrl2.c:101 src/rig-gui-info-data.h:187
+#: src/rig-gui-ctrl2.c:101
 msgid "FAX"
 msgstr "FAX"
 
@@ -1728,154 +1727,158 @@ msgstr "ANT %d"
 msgid "Antenna Port"
 msgstr "Antennenanschluss"
 
-#: src/rig-gui-func.c:82
+#: src/rig-gui-func.c:83
 #, c-format
 msgid "%s: FUNC window already visible."
 msgstr "%s: FUNC-Fenster bereits sichtbar."
 
-#: src/rig-gui-func.c:93
+#: src/rig-gui-func.c:105
 #, c-format
 msgid "%s (Special Functions)"
 msgstr "%s (Spezialfunktionen)"
 
-#: src/rig-gui-func.c:160
+#: src/rig-gui-func.c:172
 #, c-format
 msgid "%s: FUNC window is not visible."
 msgstr "%s: FUNC-Fenster ist nicht sichtbar."
 
-#: src/rig-gui-func.c:185 src/rig-gui-rx.c:242 src/rig-gui-tx.c:238
+#: src/rig-gui-func.c:197 src/rig-gui-rx.c:246 src/rig-gui-tx.c:242
 #, c-format
 msgid "%s:%d: Invalid level %d"
 msgstr "%s:%d: Ungültiges Level %d"
 
-#: src/rig-gui-func.c:227 src/rig-gui-rx.c:507 src/rig-gui-tx.c:463
+#: src/rig-gui-func.c:238 src/rig-gui-rx.c:511 src/rig-gui-tx.c:467
 msgid "Rig has no support."
 msgstr "Anlage hat keine Unterstützung."
 
-#: src/rig-gui-info.c:115
+#: src/rig-gui-info.c:116
 msgid "Radio Info"
 msgstr "Geräteinformation"
 
-#: src/rig-gui-info.c:250
+#: src/rig-gui-info.c:118 src/rig-gui-message-window.c:169
+msgid "_Close"
+msgstr ""
+
+#: src/rig-gui-info.c:255
 msgid "RIT:"
 msgstr "RIT:"
 
-#: src/rig-gui-info.c:270
+#: src/rig-gui-info.c:273
 msgid "XIT:"
 msgstr "XIT:"
 
-#: src/rig-gui-info.c:289
+#: src/rig-gui-info.c:290
 msgid "IF-SHIFT:"
 msgstr "IF-SHIFT:"
 
-#: src/rig-gui-info.c:308
+#: src/rig-gui-info.c:307
 msgid "Max. Offsets"
 msgstr "Max. Offset"
 
-#: src/rig-gui-info.c:346
+#: src/rig-gui-info.c:345
 msgid "<b>LEVEL</b>"
 msgstr "<b>LEVEL</b>"
 
-#: src/rig-gui-info.c:356 src/rig-gui-info.c:987
+#: src/rig-gui-info.c:354 src/rig-gui-info.c:952
 msgid "<b>READ</b>"
 msgstr "<b>LESEN</b>"
 
-#: src/rig-gui-info.c:364 src/rig-gui-info.c:995
+#: src/rig-gui-info.c:361 src/rig-gui-info.c:959
 msgid "<b>WRITE</b>"
 msgstr "<b>SCHREIBEN</b>"
 
-#: src/rig-gui-info.c:392 src/rig-gui-info.c:401 src/rig-gui-info.c:1023
-#: src/rig-gui-info.c:1032 src/rig-gui-info.c:1110
+#: src/rig-gui-info.c:387 src/rig-gui-info.c:397 src/rig-gui-info.c:985
+#: src/rig-gui-info.c:995 src/rig-gui-info.c:1071
 msgid "-"
 msgstr "-"
 
-#: src/rig-gui-info.c:397 src/rig-gui-info.c:406 src/rig-gui-info.c:1028
-#: src/rig-gui-info.c:1037 src/rig-gui-info.c:1115
+#: src/rig-gui-info.c:393 src/rig-gui-info.c:403 src/rig-gui-info.c:991
+#: src/rig-gui-info.c:1001 src/rig-gui-info.c:1077
 msgid "X"
 msgstr "X"
 
-#: src/rig-gui-info.c:442
+#: src/rig-gui-info.c:439
 msgid "Port Type:"
 msgstr "Porttyp:"
 
-#: src/rig-gui-info.c:460 src/rig-gui-info.c:489 src/rig-gui-info.c:518
-#: src/rig-gui-info.c:632 src/rig-gui-info.c:667
+#: src/rig-gui-info.c:456 src/rig-gui-info.c:483 src/rig-gui-info.c:510
+#: src/rig-gui-info.c:616 src/rig-gui-info.c:649
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: src/rig-gui-info.c:471
+#: src/rig-gui-info.c:466
 msgid "DCD Type:"
 msgstr "DCD-Typ:"
 
-#: src/rig-gui-info.c:500
+#: src/rig-gui-info.c:493
 msgid "PTT Type:"
 msgstr "PTT-Typ:"
 
-#: src/rig-gui-info.c:529
+#: src/rig-gui-info.c:520
 msgid "Serial Speed:"
 msgstr "Serielle Geschwindigkeit:"
 
-#: src/rig-gui-info.c:540
+#: src/rig-gui-info.c:530
 #, c-format
 msgid "%d..%d baud"
 msgstr "%d..%d Baud"
 
-#: src/rig-gui-info.c:547 src/rig-gui-info.c:574 src/rig-gui-info.c:601
-#: src/rig-gui-info.c:636 src/rig-gui-info.c:671 src/rig-gui-info-data.h:67
+#: src/rig-gui-info.c:537 src/rig-gui-info.c:562 src/rig-gui-info.c:587
+#: src/rig-gui-info.c:620 src/rig-gui-info.c:653 src/rig-gui-info-data.h:67
 #: src/rig-gui-info-data.h:68 src/rig-gui-info-data.h:69
 #: src/rig-gui-info-data.h:103
 msgid "N/A"
 msgstr "N/V"
 
-#: src/rig-gui-info.c:558
+#: src/rig-gui-info.c:547
 msgid "Data bits:"
 msgstr "Daten-Bits:"
 
-#: src/rig-gui-info.c:585
+#: src/rig-gui-info.c:572
 msgid "Stop bits:"
 msgstr "Stop-Bits:"
 
-#: src/rig-gui-info.c:612
+#: src/rig-gui-info.c:597
 msgid "Parity:"
 msgstr "Parität:"
 
-#: src/rig-gui-info.c:647
+#: src/rig-gui-info.c:630
 msgid "Handshake:"
 msgstr "Handshake:"
 
-#: src/rig-gui-info.c:683
+#: src/rig-gui-info.c:664
 msgid "Interface"
 msgstr "Schnittstelle"
 
-#: src/rig-gui-info.c:720
+#: src/rig-gui-info.c:701
 msgid "<b>STEP</b>"
 msgstr "<b>STEP</b>"
 
-#: src/rig-gui-info.c:730
+#: src/rig-gui-info.c:708
 msgid "<b>MODES</b>"
 msgstr "<b>MODES</b>"
 
-#: src/rig-gui-info.c:845
+#: src/rig-gui-info.c:814
 msgid "PREAMP:"
 msgstr "PREAMP:"
 
-#: src/rig-gui-info.c:893
+#: src/rig-gui-info.c:860
 msgid "ATT:"
 msgstr "ATT:"
 
-#: src/rig-gui-info.c:939
+#: src/rig-gui-info.c:905
 msgid "Front End"
 msgstr "Frontend"
 
-#: src/rig-gui-info.c:977
+#: src/rig-gui-info.c:943
 msgid "<b>FUNCTION</b>"
 msgstr "<b>FUNKTION</b>"
 
-#: src/rig-gui-info.c:1071
+#: src/rig-gui-info.c:1035
 msgid "<b>VFO OP</b>"
 msgstr "<b>VFO OP</b>"
 
-#: src/rig-gui-info.c:1081
+#: src/rig-gui-info.c:1044
 msgid "<b>SET</b>"
 msgstr "<b>SET</b>"
 
@@ -1907,7 +1910,7 @@ msgstr "SQL"
 msgid "IF"
 msgstr "IF"
 
-#: src/rig-gui-info-data.h:51 src/rig-gui-info-data.h:90 src/rig-gui-rx.c:412
+#: src/rig-gui-info-data.h:51 src/rig-gui-info-data.h:90 src/rig-gui-rx.c:416
 msgid "APF"
 msgstr "APF"
 
@@ -1983,7 +1986,7 @@ msgstr "SQLSTAT"
 msgid "SWR"
 msgstr "SWR"
 
-#: src/rig-gui-info-data.h:73 src/rig-gui-smeter.c:73 src/rig-gui-tx.c:347
+#: src/rig-gui-info-data.h:73 src/rig-gui-smeter.c:73 src/rig-gui-tx.c:351
 msgid "ALC"
 msgstr "ALC"
 
@@ -1999,7 +2002,7 @@ msgstr "FAST AGC"
 msgid "NB"
 msgstr "NB"
 
-#: src/rig-gui-info-data.h:81 src/rig-gui-tx.c:388
+#: src/rig-gui-info-data.h:81 src/rig-gui-tx.c:392
 msgid "COMPR"
 msgstr "COMPR"
 
@@ -2197,147 +2200,107 @@ msgstr "EMG"
 msgid "JAP"
 msgstr "JAP"
 
-#: src/rig-gui-info-data.h:177
-msgid "FM"
-msgstr "FM"
-
-#: src/rig-gui-info-data.h:178
-msgid "WFM"
-msgstr "WFM"
-
-#: src/rig-gui-info-data.h:179
-msgid "CWR"
-msgstr "CWR"
-
-#: src/rig-gui-info-data.h:180
-msgid "RTTYR"
-msgstr "RTTYR"
-
-#: src/rig-gui-info-data.h:181
-msgid "AMS"
-msgstr "AMS"
-
-#: src/rig-gui-info-data.h:182
-msgid "PKTLSB"
-msgstr "PKTLSB"
-
-#: src/rig-gui-info-data.h:183
-msgid "PKTUSB"
-msgstr "PKTUSB"
-
-#: src/rig-gui-info-data.h:184
-msgid "PKTFM"
-msgstr "PKTFM"
-
-#: src/rig-gui-info-data.h:185
-msgid "ECSSUSB"
-msgstr "ECSSUSB"
-
-#: src/rig-gui-info-data.h:186
-msgid "ECSSLSB"
-msgstr "ECSSLSB"
-
-#: src/rig-gui-info-data.h:193
+#: src/rig-gui-info-data.h:172
 msgid "COPY A=B"
 msgstr "COPY A=B"
 
-#: src/rig-gui-info-data.h:194
+#: src/rig-gui-info-data.h:173
 msgid "XCHG A/B"
 msgstr "XCHG A/B"
 
-#: src/rig-gui-info-data.h:195
+#: src/rig-gui-info-data.h:174
 msgid "VFO->MEM"
 msgstr "VFO->MEM"
 
-#: src/rig-gui-info-data.h:196
+#: src/rig-gui-info-data.h:175
 msgid "MEM->VFO"
 msgstr "MEM->VFO"
 
-#: src/rig-gui-info-data.h:197
+#: src/rig-gui-info-data.h:176
 msgid "MEMCLEAR"
 msgstr "MEMCLEAR"
 
-#: src/rig-gui-info-data.h:198
+#: src/rig-gui-info-data.h:177
 msgid "UP"
 msgstr "UP"
 
-#: src/rig-gui-info-data.h:199
+#: src/rig-gui-info-data.h:178
 msgid "DOWN"
 msgstr "DOWN"
 
-#: src/rig-gui-info-data.h:200
+#: src/rig-gui-info-data.h:179
 msgid "BAND UP"
 msgstr "BAND UP"
 
-#: src/rig-gui-info-data.h:201
+#: src/rig-gui-info-data.h:180
 msgid "BAND DOWN"
 msgstr "BAND DOWN"
 
-#: src/rig-gui-info-data.h:202
+#: src/rig-gui-info-data.h:181
 msgid "LEFT"
 msgstr "LEFT"
 
-#: src/rig-gui-info-data.h:203
+#: src/rig-gui-info-data.h:182
 msgid "RIGHT"
 msgstr "RIGHT"
 
-#: src/rig-gui-info-data.h:204
+#: src/rig-gui-info-data.h:183
 msgid "TUNE"
 msgstr "TUNE"
 
-#: src/rig-gui-info-data.h:205
+#: src/rig-gui-info-data.h:184
 msgid "TOGGLE"
 msgstr "TOGGLE"
 
-#: src/rig-gui-keypad.c:289
+#: src/rig-gui-keypad.c:298
 msgid "ENT"
 msgstr "ENT"
 
-#: src/rig-gui-keypad.c:291
+#: src/rig-gui-keypad.c:300
 msgid "Begin manual frequency entry mode"
 msgstr "Manuellen Frequenzeingabemodus starten"
 
-#: src/rig-gui-keypad.c:301
+#: src/rig-gui-keypad.c:310
 msgid "CLR"
 msgstr "CLR"
 
-#: src/rig-gui-keypad.c:303
+#: src/rig-gui-keypad.c:312
 msgid "Clear manual frequency entry mode"
 msgstr "Manuellen Frequenzeingabemodus beenden"
 
-#: src/rig-gui-lcd.c:1401
+#: src/rig-gui-lcd.c:1342
 msgid "kHz"
 msgstr "kHz"
 
-#: src/rig-gui-lcd.c:1426
+#: src/rig-gui-lcd.c:1361
 msgid "RIT"
 msgstr "RIT"
 
-#: src/rig-gui-lcd.c:1477
+#: src/rig-gui-lcd.c:1401
 msgid "VFO A"
 msgstr "VFO A"
 
-#: src/rig-gui-lcd.c:1481
+#: src/rig-gui-lcd.c:1405
 msgid "VFO B"
 msgstr "VFO B"
 
-#: src/rig-gui-lcd.c:1485
+#: src/rig-gui-lcd.c:1409
 msgid "VFO C"
 msgstr "VFO C"
 
-#: src/rig-gui-lcd.c:1489
+#: src/rig-gui-lcd.c:1413
 msgid "MAIN VFO"
 msgstr "MAIN VFO"
 
-#: src/rig-gui-lcd.c:1493
+#: src/rig-gui-lcd.c:1417
 msgid "SUB VFO"
 msgstr "SUB VFO"
 
-#: src/rig-gui-lcd.c:1497
+#: src/rig-gui-lcd.c:1421
 msgid "MEM"
 msgstr "MEM"
 
-#: src/rig-gui-lcd.c:1501
+#: src/rig-gui-lcd.c:1425
 msgid "VFO ?"
 msgstr "VFO ?"
 
@@ -2385,9 +2348,23 @@ msgstr "VERFOLGEN"
 msgid "Grig Message Window"
 msgstr "Grig Mitteilungsfenster"
 
+#: src/rig-gui-message-window.c:165 src/rig-gui-message-window.c:411
+#: src/rig-state.c:134 src/rig-state.c:257
+msgid "_Open"
+msgstr ""
+
+#: src/rig-gui-message-window.c:167
+msgid "_Clear"
+msgstr ""
+
 #: src/rig-gui-message-window.c:407
 msgid "Open Debug File"
 msgstr "Debug-Datei öffnen"
+
+#: src/rig-gui-message-window.c:410 src/rig-selector.c:123 src/rig-state.c:133
+#: src/rig-state.c:256
+msgid "_Cancel"
+msgstr ""
 
 #: src/rig-gui-message-window.c:476
 msgid "SYS"
@@ -2402,39 +2379,39 @@ msgstr "Logdatei scheint defekt zu sein"
 msgid "%s:%d: Error open debug log (%s)"
 msgstr "%s:%d: Fehler beim Öffnen des Debug-Logs (%s)"
 
-#: src/rig-gui-message-window.c:681
+#: src/rig-gui-message-window.c:683
 msgid "Hamlib"
 msgstr "Hamlib"
 
-#: src/rig-gui-message-window.c:693
+#: src/rig-gui-message-window.c:695
 msgid "Other"
 msgstr "Sonstige"
 
-#: src/rig-gui-message-window.c:703
+#: src/rig-gui-message-window.c:708
 msgid "Bugs"
 msgstr "Bugs"
 
-#: src/rig-gui-message-window.c:709
+#: src/rig-gui-message-window.c:714
 msgid "Errors"
 msgstr "Fehler"
 
-#: src/rig-gui-message-window.c:715
+#: src/rig-gui-message-window.c:720
 msgid "Warning"
 msgstr "Warnung"
 
-#: src/rig-gui-message-window.c:721
+#: src/rig-gui-message-window.c:726
 msgid "Verbose"
 msgstr "Ausführlich"
 
-#: src/rig-gui-message-window.c:727
+#: src/rig-gui-message-window.c:732
 msgid "Trace"
 msgstr "Verfolgen"
 
-#: src/rig-gui-message-window.c:740
+#: src/rig-gui-message-window.c:748
 msgid "<b>Total</b>"
 msgstr "<b>Gesamt</b>"
 
-#: src/rig-gui-message-window.c:765
+#: src/rig-gui-message-window.c:782
 msgid " Summary "
 msgstr " Zusammenfassung "
 
@@ -2443,53 +2420,53 @@ msgstr " Zusammenfassung "
 msgid "%s: RX window already visible."
 msgstr "%s: RX-Fenster bereits sichtbar."
 
-#: src/rig-gui-rx.c:108
+#: src/rig-gui-rx.c:109
 #, c-format
 msgid "%s (RX Levels)"
 msgstr "%s (RX-Level)"
 
-#: src/rig-gui-rx.c:172
+#: src/rig-gui-rx.c:176
 #, c-format
 msgid "%s: RX window is not visible."
 msgstr "%s: RX-Fenster ist nicht sichtbar."
 
-#: src/rig-gui-rx.c:284
+#: src/rig-gui-rx.c:288
 msgid "AF Gain"
 msgstr "AF-Gain"
 
-#: src/rig-gui-rx.c:304
+#: src/rig-gui-rx.c:308
 msgid "RF Gain"
 msgstr "RF-Gain"
 
-#: src/rig-gui-rx.c:331
+#: src/rig-gui-rx.c:335
 msgid "IF Shift"
 msgstr "IF-Shift"
 
-#: src/rig-gui-rx.c:351
+#: src/rig-gui-rx.c:355
 msgid "CW Pitch"
 msgstr "CW-Pitch"
 
-#: src/rig-gui-rx.c:371
+#: src/rig-gui-rx.c:375
 msgid "PBT In"
 msgstr "PBT In"
 
-#: src/rig-gui-rx.c:391
+#: src/rig-gui-rx.c:395
 msgid "PBT Out"
 msgstr "PBT Out"
 
-#: src/rig-gui-rx.c:432
+#: src/rig-gui-rx.c:436
 msgid "N.R."
 msgstr "N.R."
 
-#: src/rig-gui-rx.c:452
+#: src/rig-gui-rx.c:456
 msgid "NOTCH"
 msgstr "NOTCH"
 
-#: src/rig-gui-rx.c:472
+#: src/rig-gui-rx.c:476
 msgid "Squelch"
 msgstr "Squelch"
 
-#: src/rig-gui-rx.c:492
+#: src/rig-gui-rx.c:496
 msgid "Balance"
 msgstr "Balance"
 
@@ -2513,11 +2490,11 @@ msgstr "0..100"
 msgid "0..500"
 msgstr "0..500"
 
-#: src/rig-gui-smeter.c:413
+#: src/rig-gui-smeter.c:414
 msgid "Select TX mode for the meter"
 msgstr "TX-Modus für die Anzeige auswählen"
 
-#: src/rig-gui-smeter.c:463
+#: src/rig-gui-smeter.c:464
 msgid "Select TX meter scale"
 msgstr "TX-Anzeigenskala auswählen"
 
@@ -2526,109 +2503,113 @@ msgstr "TX-Anzeigenskala auswählen"
 msgid "%s: TX window already visible."
 msgstr "%s: TX-Fenster bereits sichtbar."
 
-#: src/rig-gui-tx.c:109
+#: src/rig-gui-tx.c:110
 #, c-format
 msgid "%s (TX Levels)"
 msgstr "%s (TX-Level)"
 
-#: src/rig-gui-tx.c:176
+#: src/rig-gui-tx.c:180
 #, c-format
 msgid "%s: TX window is not visible."
 msgstr "%s: TX-Fenster ist nicht sichtbar."
 
-#: src/rig-gui-tx.c:286
+#: src/rig-gui-tx.c:290
 msgid "CW SPD"
 msgstr "CW SPD"
 
-#: src/rig-gui-tx.c:306
+#: src/rig-gui-tx.c:310
 msgid "BKIN DEL"
 msgstr "BKIN DEL"
 
-#: src/rig-gui-tx.c:326
+#: src/rig-gui-tx.c:330
 msgid "POWER"
 msgstr "POWER"
 
-#: src/rig-gui-tx.c:368
+#: src/rig-gui-tx.c:372
 msgid "MIC GAIN"
 msgstr "MIC GAIN"
 
-#: src/rig-gui-tx.c:408
+#: src/rig-gui-tx.c:412
 msgid "VOX GAIN"
 msgstr "VOX GAIN"
 
-#: src/rig-gui-tx.c:428
+#: src/rig-gui-tx.c:432
 msgid "VOX DEL"
 msgstr "VOX DEL"
 
-#: src/rig-gui-tx.c:448
+#: src/rig-gui-tx.c:452
 msgid "ANTI VOX"
 msgstr "ANTI VOX"
 
-#: src/rig-gui-vfo.c:119
+#: src/rig-gui-vfo.c:139
 msgid "Main / Sub"
 msgstr "Main / Sub"
 
-#: src/rig-gui-vfo.c:120
+#: src/rig-gui-vfo.c:140
 msgid "Toggle active VFO"
 msgstr "Aktiven VFO umschalten"
 
-#: src/rig-gui-vfo.c:123
+#: src/rig-gui-vfo.c:143
 msgid "A / B"
 msgstr "A / B"
 
-#: src/rig-gui-vfo.c:124
+#: src/rig-gui-vfo.c:144
 msgid "Toggle between available VFOs"
 msgstr "Zwischen verfügbaren VFOs umschalten"
 
-#: src/rig-gui-vfo.c:235
+#: src/rig-gui-vfo.c:255
 msgid "Main = Sub"
 msgstr "Main = Sub"
 
-#: src/rig-gui-vfo.c:236
+#: src/rig-gui-vfo.c:256
 msgid "Set Main VFO = Sub VFO"
 msgstr "Main VFO = Sub VFO setzen"
 
-#: src/rig-gui-vfo.c:239
+#: src/rig-gui-vfo.c:259
 msgid "A = B"
 msgstr "A = B"
 
-#: src/rig-gui-vfo.c:240
+#: src/rig-gui-vfo.c:260
 #, fuzzy
 #| msgid "Set VFO B = VFO A"
 msgid "Set VFO A = VFO B"
 msgstr "VFO B = VFO A setzen"
 
-#: src/rig-gui-vfo.c:304
+#: src/rig-gui-vfo.c:324
 msgid "Main«»Sub"
 msgstr "Main«»Sub"
 
-#: src/rig-gui-vfo.c:305
+#: src/rig-gui-vfo.c:325
 msgid "Exchange Main and sub VFOs"
 msgstr "Main- und Sub-VFOs tauschen"
 
-#: src/rig-gui-vfo.c:308
+#: src/rig-gui-vfo.c:328
 msgid "A«»B"
 msgstr "A«»B"
 
-#: src/rig-gui-vfo.c:309
+#: src/rig-gui-vfo.c:329
 msgid "Exchange VFO A and B"
 msgstr "VFO A und B tauschen"
 
-#: src/rig-gui-vfo.c:370
+#: src/rig-gui-vfo.c:390
 msgid "Split"
 msgstr "Split"
 
-#: src/rig-gui-vfo.c:371
+#: src/rig-gui-vfo.c:391
 msgid "Toggle split mode operation"
 msgstr "Splitmodus-Betrieb umschalten"
 
-#: src/rig-gui-vfo.c:399
+#: src/rig-gui-vfo.c:419
 msgid "M / V"
 msgstr "M / V"
 
-#: src/rig-gui-vfo.c:400
+#: src/rig-gui-vfo.c:420
 msgid "Toggle between memory and VFO"
 msgstr "Zwischen Speicher und VFO umschalten"
+
+#: src/rig-selector.c:113
+msgid "_Connect"
+msgstr ""
 
 #: src/rig-selector.c:116
 msgid ""
@@ -2645,6 +2626,10 @@ msgstr ""
 msgid "Cancel radio selection. This will end grig."
 msgstr "Geräteauswahl beenden. Dies wird Grig beenden"
 
+#: src/rig-selector.c:128
+msgid "_Add"
+msgstr ""
+
 #: src/rig-selector.c:130
 msgid ""
 "Add a new radio to the list.A new configuration window will be shown "
@@ -2654,9 +2639,17 @@ msgstr ""
 "angezeigt werden, was Ihnen ermöglicht, ein Gerät auszuwählen und die "
 "Verbindungseinstellungen zu setzen."
 
+#: src/rig-selector.c:136
+msgid "_Delete"
+msgstr ""
+
 #: src/rig-selector.c:139
 msgid "Delete the currently selected radio."
 msgstr "Derzeit gewähltes Gerät löschen."
+
+#: src/rig-selector.c:142
+msgid "_Edit"
+msgstr ""
 
 #: src/rig-selector.c:145
 msgid "Edit the settings for the currently selected radio."
@@ -2871,3 +2864,33 @@ msgstr ""
 "%s:%d:\n"
 "FLOAT Wert außerhalb des Bereichs: %.2f\n"
 "Floats werden zwischen 0.0 und 1.0 erwartet"
+
+#~ msgid "FM"
+#~ msgstr "FM"
+
+#~ msgid "WFM"
+#~ msgstr "WFM"
+
+#~ msgid "CWR"
+#~ msgstr "CWR"
+
+#~ msgid "RTTYR"
+#~ msgstr "RTTYR"
+
+#~ msgid "AMS"
+#~ msgstr "AMS"
+
+#~ msgid "PKTLSB"
+#~ msgstr "PKTLSB"
+
+#~ msgid "PKTUSB"
+#~ msgstr "PKTUSB"
+
+#~ msgid "PKTFM"
+#~ msgstr "PKTFM"
+
+#~ msgid "ECSSUSB"
+#~ msgstr "ECSSUSB"
+
+#~ msgid "ECSSLSB"
+#~ msgstr "ECSSLSB"

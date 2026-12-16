@@ -2,7 +2,7 @@
 
 AC_PREREQ([2.71])
 
-AC_INIT([grig],[0.9.2~git],[groundstation-developer@lists.sourceforge.net],[grig],[https://groundstation.sourceforge.net/grig])
+AC_INIT([grig],[0.10.0],[groundstation-developer@lists.sourceforge.net],[grig],[https://github.com/fillods/grig])
 
 AM_INIT_AUTOMAKE([-Wall subdir-objects])
 
