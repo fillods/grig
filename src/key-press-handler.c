@@ -30,7 +30,8 @@
 /** \file    key-press-handler.c
  *  \brief   Manage key press events.
  *
- * This module is snoops key press events. To be written...
+ * Tunes the radio with the left and right arrow keys while the main window
+ * has the keyboard focus. Other windows and open menus keep their own keys.
  */
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
@@ -46,34 +47,28 @@
 
 
 
-static gint snooper (GtkWidget *grab_widget, GdkEventKey *event, gpointer func_data);
-
-static gint handler_id = -1;
+static gboolean key_press_cb (GtkWidget *widget, GdkEventKey *event, gpointer data);
 
 
+/** \brief Start handling key presses.
+ *  \param window The main application window.
+ *
+ * The handler is removed automatically when the window is destroyed.
+ */
 void
-key_press_handler_init  ()
+key_press_handler_init  (GtkWidget *window)
 {
     grig_debug_local (RIG_DEBUG_VERBOSE, _("Initialising key press handler"));
 
-    handler_id = gtk_key_snooper_install (snooper, NULL);
+    g_signal_connect (G_OBJECT (window), "key-press-event",
+                      G_CALLBACK (key_press_cb), NULL);
 }
 
 
-
-void
-key_press_handler_close ()
+static gboolean
+key_press_cb (GtkWidget *widget, GdkEventKey *event, gpointer data)
 {
-    grig_debug_local (RIG_DEBUG_VERBOSE, _("Closing key press handler"));
-
-    gtk_key_snooper_remove (handler_id);
-}
-
-
-static gint
-snooper (GtkWidget *grab_widget, GdkEventKey *event, gpointer func_data)
-{
-    gint stop_processing = FALSE;
+    gboolean stop_processing = FALSE;
     freq_t freq;
 
 
@@ -82,11 +77,9 @@ snooper (GtkWidget *grab_widget, GdkEventKey *event, gpointer func_data)
         /* Arrow Right: Increase frequency with lowest step */
     case GDK_KEY_Right:
 
-        if (event->type == GDK_KEY_PRESS) {
-            freq = rig_data_get_freq (1) + rig_data_get_fstep ();
-            rig_data_set_freq (1, freq);
-            rig_gui_lcd_set_freq_digits(freq);
-        }
+        freq = rig_data_get_freq (1) + rig_data_get_fstep ();
+        rig_data_set_freq (1, freq);
+        rig_gui_lcd_set_freq_digits(freq);
         
         /* inhibit further processing of event */
         stop_processing = TRUE;
@@ -95,11 +88,9 @@ snooper (GtkWidget *grab_widget, GdkEventKey *event, gpointer func_data)
         /* Arrow Left: Decrease frequency with lowest step */
     case GDK_KEY_Left:
 
-        if (event->type == GDK_KEY_PRESS) {
-            freq = rig_data_get_freq (1) - rig_data_get_fstep ();
-            rig_data_set_freq (1, freq);
-            rig_gui_lcd_set_freq_digits(freq);
-        }
+        freq = rig_data_get_freq (1) - rig_data_get_fstep ();
+        rig_data_set_freq (1, freq);
+        rig_gui_lcd_set_freq_digits(freq);
 
         /* inhibit further processing of event */
         stop_processing = TRUE;

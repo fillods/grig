@@ -39,6 +39,9 @@
 #include "rig-gui-lcd.h"
 
 
+extern GtkWidget *grigapp;    /* defined in main.c */
+
+
 static char *labels[] = {
     "0", "1", "2",
     "3", "4", "5",
@@ -87,13 +90,10 @@ rig_gui_keypad_num_cb(GtkWidget * widget, gpointer data)
     g_signal_emit_by_name(self, "grig-keypad-num-pressed", num);
 }
 
-static gint
+static gboolean
 rig_gui_keypad_key_press_cb(GtkWidget * widget, GdkEventKey *e, gpointer data)
 {
     GrigKeypad *self = data;
-
-    if (e->type != GDK_KEY_PRESS)
-        return FALSE;
 
     if (e->keyval == GDK_KEY_Insert) {
         rig_gui_keypad_enter_cb(widget, data);
@@ -213,7 +213,9 @@ grig_keypad_init(GrigKeypad * self)
                 G_CALLBACK(rig_gui_keypad_clear_cb), self);
 
 
-    gtk_key_snooper_install(rig_gui_keypad_key_press_cb, self);
+    /* only the main window; dialogs need these keys for their own use */
+    g_signal_connect_object(G_OBJECT(grigapp), "key-press-event",
+                G_CALLBACK(rig_gui_keypad_key_press_cb), self, 0);
 }
 
 GType

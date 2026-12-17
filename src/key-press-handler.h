@@ -29,8 +29,7 @@
 #define KEY_PRESS_HANDLER_H 1
 
 
-void key_press_handler_init  (void);
-void key_press_handler_close (void);
+void key_press_handler_init (GtkWidget *window);
 
 
 #endif
