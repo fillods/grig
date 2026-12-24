@@ -57,6 +57,9 @@
 /* defined in main.c */
 extern GtkWidget *grigapp;
 
+/* defined in rig-daemon.c */
+extern RIG *myrig;
+
 
 static gint rx_window_delete  (GtkWidget *widget, GdkEvent *event, gpointer data);
 static void rx_window_destroy (GtkWidget *widget, gpointer data);
@@ -64,6 +67,7 @@ static void create_controls   (GtkBox *box);
 static void float_level_cb    (GtkRange *range, gpointer data);
 static gchar *float_format_value_cb (GtkScale *scale, gdouble value);
 static gchar *sfreq_format_value_cb (GtkScale *scale, gdouble value);
+static GtkWidget *create_pbt_scale (setting_t level);
 static gboolean rx_levels_update (gpointer data);
 
 
@@ -268,6 +272,46 @@ sfreq_format_value_cb (GtkScale *scale, gdouble value)
 }
 
 
+/** \brief Create the slider for a passband tuning level.
+ *  \param level RIG_LEVEL_PBT_IN or RIG_LEVEL_PBT_OUT.
+ *  \return A new vertical GtkScale.
+ *
+ * Hamlib defines these levels as 0.0 ... 1.0, but some backends use Hz
+ * instead (e.g. -1280 ... 1280 for the IC-R75) and say so in level_gran.
+ * Use that range if there is one, otherwise 0.0 ... 1.0.
+ *
+ * This isn't done for the other levels, because not every range in
+ * level_gran matches what the backend really accepts.
+ */
+static GtkWidget *
+create_pbt_scale (setting_t level)
+{
+	const gran_t *gran = &myrig->caps->level_gran[rig_setting2idx (level)];
+	gdouble       min = gran->min.f;
+	gdouble       max = gran->max.f;
+	gdouble       step = gran->step.f;
+	gboolean      in_hz = (max - min > 1.0);
+	GtkWidget    *scale;
+
+	if (!in_hz) {
+		min = 0.0;
+		max = 1.0;
+		step = 0.01;
+	}
+	else if (step <= 0.0) {
+		step = (max - min) / 100.0;
+	}
+
+	scale = gtk_scale_new_with_range (GTK_ORIENTATION_VERTICAL, -max, -min, step);
+	g_signal_connect (scale, "format-value",
+			  in_hz ? G_CALLBACK (sfreq_format_value_cb) :
+				  G_CALLBACK (float_format_value_cb),
+			  NULL);
+
+	return scale;
+}
+
+
 static void
 create_controls   (GtkBox *box)
 {
@@ -364,14 +408,11 @@ create_controls   (GtkBox *box)
 
 	/* pbti */
 	if (rig_data_has_set_pbtin ()) {
-		pbti = gtk_scale_new_with_range (GTK_ORIENTATION_VERTICAL, -1.0, 0.0, 0.01);
+		pbti = create_pbt_scale (RIG_LEVEL_PBT_IN);
 		gtk_range_set_value (GTK_RANGE (pbti), -1.0*rig_data_get_pbtin ());
 		pbii = g_signal_connect (pbti, "value-changed",
 					 G_CALLBACK (float_level_cb),
 					 GINT_TO_POINTER (RIG_LEVEL_PBT_IN));
-		g_signal_connect (pbti, "format-value",
-				  G_CALLBACK (float_format_value_cb),
-				  NULL);
 		label = gtk_label_new (_("PBT In"));
 		gtk_label_set_xalign (GTK_LABEL (label), 0.5);
 
@@ -384,14 +425,11 @@ create_controls   (GtkBox *box)
 
 	/* pbto */
 	if (rig_data_has_set_pbtout ()) {
-		pbto = gtk_scale_new_with_range (GTK_ORIENTATION_VERTICAL, -1.0, 0.0, 0.01);
+		pbto = create_pbt_scale (RIG_LEVEL_PBT_OUT);
 		gtk_range_set_value (GTK_RANGE (pbto), -1.0*rig_data_get_pbtout ());
 		pboi = g_signal_connect (pbto, "value-changed",
 					 G_CALLBACK (float_level_cb),
 					 GINT_TO_POINTER (RIG_LEVEL_PBT_OUT));
-		g_signal_connect (pbto, "format-value",
-				  G_CALLBACK (float_format_value_cb),
-				  NULL);
 		label = gtk_label_new (_("PBT Out"));
 		gtk_label_set_xalign (GTK_LABEL (label), 0.5);
 
